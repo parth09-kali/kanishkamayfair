@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Kanishka by Atul Kochhar — Mayfair, London</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,500&family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Serif+Devanagari:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#0d0b08;
+  --ink2:#1a1208;
+  --ink3:#251a0d;
+  --gold:#c8973a;
+  --gold2:#e8b84b;
+  --gold3:#f5d480;
+  --gold-dim:#8a6520;
+  --cream:#f7eed8;
+  --cream2:#eedfc0;
+  --rust:#8b3a1a;
+  --saffron:#d4691f;
+  --maroon:#5c1a1a;
+  --muted:#9a8060;
+  --border:rgba(200,151,58,0.22);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+/* CHANGE 3: Removed cursor:none from body */
+body{background:var(--ink);color:var(--cream);font-family:'Crimson Pro',Georgia,serif;font-weight:300;overflow-x:hidden}
+
+/* ═══ LOADER ═══ */
+#loader{position:fixed;inset:0;z-index:9000;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .8s,visibility .8s}
+#loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-om{font-size:52px;animation:spin 3s linear infinite;display:block;line-height:1}
+.loader-bar{width:200px;height:1px;background:rgba(200,151,58,.2);position:relative;overflow:hidden}
+.loader-fill{height:100%;width:0%;background:var(--gold);animation:fill 2s ease forwards}
+.loader-text{font-family:'Cinzel',serif;font-size:10px;letter-spacing:5px;color:var(--gold);text-transform:uppercase}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes fill{to{width:100%}}
+
+/* ═══ NAV ═══ */
+nav{position:fixed;top:0;left:0;right:0;z-index:800;height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 52px;transition:background .5s,border-color .5s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(13,11,8,.93);backdrop-filter:blur(14px);border-color:var(--border)}
+/* CHANGE 1: New logo styles */
+.nav-logo-wrap{display:flex;align-items:center;text-decoration:none;gap:10px}
+.nav-logo-img{height:56px;width:auto;object-fit:contain;display:block}
+.nav-logo-text{display:flex;flex-direction:column;line-height:1}
+.nav-logo-main{font-family:'Cinzel',serif;font-size:21px;font-weight:700;color:var(--gold);letter-spacing:5px;text-decoration:none}
+.nav-logo-sub{font-family:'Crimson Pro',serif;font-size:11px;font-style:italic;color:var(--muted);letter-spacing:2px}
+.nav-links{display:flex;gap:34px;list-style:none}
+.nav-links a{font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:2px;color:var(--muted);text-decoration:none;text-transform:uppercase;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.nav-links a:hover{color:var(--gold2)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{display:flex;gap:12px;align-items:center}
+.nav-btn-outline{font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;padding:10px 24px;border:1px solid var(--border);color:var(--muted);text-decoration:none;transition:all .3s}
+.nav-btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.nav-btn-fill{font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;padding:10px 24px;background:var(--gold);color:var(--ink);text-decoration:none;transition:all .3s;border:1px solid var(--gold)}
+.nav-btn-fill:hover{background:var(--gold2)}
+
+/* ═══ HERO ═══ */
+.hero{height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-slides{position:absolute;inset:0}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.hero-slide.active{opacity:1}
+.hero-slide img{width:100%;height:100%;object-fit:cover;filter:brightness(.28) saturate(.7);transform:scale(1.06);animation:kzoom 10s ease-out forwards}
+@keyframes kzoom{to{transform:scale(1)}}
+.hero-inkwash{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,transparent 30%,rgba(13,11,8,.7) 80%)}
+.hero-bottom-fade{position:absolute;bottom:0;left:0;right:0;height:260px;background:linear-gradient(to top,var(--ink),transparent)}
+.hero-top-fade{position:absolute;top:0;left:0;right:0;height:180px;background:linear-gradient(to bottom,rgba(13,11,8,.5),transparent)}
+.hero-deco{position:absolute;right:-60px;top:50%;transform:translateY(-50%);opacity:.05;width:500px;pointer-events:none}
+.hero-content{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero-devanagari{font-family:'Noto Serif Devanagari',serif;font-size:14px;color:var(--gold);letter-spacing:3px;margin-bottom:12px;opacity:0;animation:fadeUp 1s .3s forwards}
+.hero-eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:6px;color:var(--gold);text-transform:uppercase;margin-bottom:18px;opacity:0;animation:fadeUp 1s .5s forwards}
+.hero-ornament{display:flex;align-items:center;gap:14px;margin-bottom:22px;opacity:0;animation:fadeUp 1s .6s forwards}
+.hero-ornament-line{width:60px;height:1px;background:linear-gradient(to right,transparent,var(--gold))}
+.hero-ornament-line.r{background:linear-gradient(to left,transparent,var(--gold))}
+.hero-ornament-diamond{width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(62px,11vw,130px);font-weight:900;letter-spacing:10px;line-height:.88;color:var(--cream);text-transform:uppercase;opacity:0;animation:fadeUp 1s .8s forwards}
+.hero-title span{display:block;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(18px,2.5vw,30px);color:var(--gold2);letter-spacing:6px;margin-top:12px;text-transform:none}
+.hero-byline{font-family:'Crimson Pro',serif;font-size:17px;font-style:italic;color:var(--muted);letter-spacing:2px;margin:24px 0 40px;opacity:0;animation:fadeUp 1s 1s forwards}
+.hero-btns{display:flex;gap:18px;justify-content:center;opacity:0;animation:fadeUp 1s 1.2s forwards}
+.btn-gold{font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;padding:16px 42px;background:var(--gold);color:var(--ink);text-decoration:none;border:1px solid var(--gold);transition:all .3s;display:inline-block}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-ghost{font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;padding:16px 42px;background:transparent;color:var(--cream2);text-decoration:none;border:1px solid rgba(247,238,216,.25);transition:all .3s;display:inline-block}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.hero-dots{position:absolute;bottom:100px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:3}
+.hero-dot{width:5px;height:5px;border-radius:50%;background:rgba(200,151,58,.3);cursor:pointer;transition:all .3s;border:none}
+.hero-dot.active{background:var(--gold);transform:scale(1.3)}
+.hero-scroll-cue{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:3;opacity:0;animation:fadeUp 1s 2s forwards}
+.hero-scroll-cue span{font-family:'Cinzel',serif;font-size:8px;letter-spacing:4px;color:var(--muted);text-transform:uppercase}
+.scroll-rod{width:1px;height:46px;background:linear-gradient(to bottom,var(--gold),transparent);animation:rodPulse 2.2s ease-in-out infinite}
+@keyframes rodPulse{0%,100%{transform:scaleY(1);opacity:1}50%{transform:scaleY(.5);opacity:.3}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══ VASUDEV BANNER ═══ */
+.vasudev-banner{background:var(--gold);padding:0;overflow:hidden;position:relative}
+.vasudev-inner{display:flex;align-items:stretch}
+.vasudev-hindi{flex:1;background:var(--ink2);padding:28px 50px;text-align:center;border-right:1px solid rgba(200,151,58,.3)}
+.vasudev-hindi p{font-family:'Noto Serif Devanagari',serif;font-size:22px;color:var(--gold2);letter-spacing:3px;line-height:1.5}
+.vasudev-hindi small{font-family:'Crimson Pro',serif;font-size:13px;color:var(--muted);font-style:italic;display:block;margin-top:6px}
+.vasudev-english{flex:1;padding:28px 50px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.vasudev-english p{font-family:'Playfair Display',serif;font-size:18px;font-style:italic;color:var(--ink);line-height:1.5;font-weight:500}
+.vasudev-english small{font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:var(--ink3);text-transform:uppercase;margin-top:6px}
+
+/* ═══ MARQUEE ═══ */
+.marquee{background:var(--ink2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:15px 0;overflow:hidden}
+.marquee-track{display:flex;white-space:nowrap;animation:marqueeAnim 28s linear infinite}
+.marquee-track span{font-family:'Cinzel',serif;font-size:10px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;padding:0 32px}
+.marquee-track .gem{color:var(--gold);font-size:14px}
+@keyframes marqueeAnim{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ═══ SECTIONS ═══ */
+.section-pad{padding:110px 0}
+.container{max-width:1280px;margin:0 auto;padding:0 60px}
+.eye{font-family:'Cinzel',serif;font-size:10px;letter-spacing:5px;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+.h2{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,58px);font-weight:700;line-height:1.05;color:var(--cream)}
+.h2 em{font-style:italic;color:var(--gold2)}
+.ornament-row{display:flex;align-items:center;gap:14px;margin:18px 0}
+.ornament-row .ol{height:1px;flex:1;max-width:70px;background:var(--gold);opacity:.45}
+.ornament-row .od{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);opacity:.8}
+.body-p{font-size:17px;line-height:1.9;color:var(--muted);font-weight:300}
+
+/* ═══ ABOUT ═══ */
+.about-bg{background:var(--ink2)}
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:90px;align-items:center}
+.about-img-stack{position:relative}
+.about-img-main{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;filter:brightness(.85) saturate(.85)}
+.about-img-mini{position:absolute;bottom:-28px;right:-28px;width:46%;aspect-ratio:1;object-fit:cover;border:5px solid var(--ink2);filter:brightness(.8)}
+.about-frame{position:absolute;top:-10px;left:-10px;right:10px;bottom:10px;border:1px solid rgba(200,151,58,.28);pointer-events:none}
+.about-badge{position:absolute;top:28px;right:-44px;background:var(--gold);color:var(--ink);text-align:center;padding:18px 20px;min-width:90px}
+.about-badge strong{display:block;font-family:'Cinzel',serif;font-size:30px;font-weight:700;line-height:1}
+.about-badge small{font-family:'Cinzel',serif;font-size:8px;letter-spacing:1.5px;text-transform:uppercase}
+.chef-quote{font-family:'Playfair Display',serif;font-size:20px;font-style:italic;color:var(--gold2);line-height:1.55;padding-left:22px;border-left:2px solid var(--gold);margin:28px 0}
+.chef-attr{font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;color:var(--muted);margin-top:-18px;margin-bottom:28px;padding-left:26px}
+
+/* ═══ MENU ═══ */
+.menu-bg{background:var(--ink)}
+.menu-tabs-row{display:flex;gap:0;justify-content:center;border-bottom:1px solid var(--border);margin-bottom:56px}
+.m-tab{font-family:'Cinzel',serif;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;padding:14px 28px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;border-top:none;border-left:none;border-right:none;transition:color .3s,border-color .3s}
+.m-tab.on{color:var(--gold);border-bottom-color:var(--gold)}
+.m-tab:hover{color:var(--gold2)}
+.m-panel{display:none}.m-panel.on{display:block}
+.dishes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.dish-card{position:relative;aspect-ratio:3/4;overflow:hidden;cursor:pointer}
+.dish-card.wide{grid-column:span 2;aspect-ratio:16/9}
+.dish-card img{width:100%;height:100%;object-fit:cover;filter:brightness(.45) saturate(.7);transition:transform .8s ease,filter .5s}
+.dish-card:hover img{transform:scale(1.08);filter:brightness(.35) saturate(1.1)}
+.dish-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,11,8,.95) 0%,transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:30px}
+.dish-region{font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
+.dish-name{font-family:'Playfair Display',serif;font-size:clamp(20px,2.5vw,26px);color:var(--cream);font-weight:500;line-height:1.15;margin-bottom:7px}
+.dish-desc{font-size:13px;color:var(--muted);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .4s}
+.dish-card:hover .dish-desc{max-height:70px}
+.dish-price{font-family:'Playfair Display',serif;font-size:20px;color:var(--gold2);margin-top:10px}
+.tasting-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.tasting-course{display:flex;gap:22px;align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--border)}
+.tc-num{font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;color:var(--gold);min-width:52px;padding-top:4px}
+.tc-name{font-family:'Playfair Display',serif;font-size:20px;color:var(--cream);margin-bottom:4px}
+.tc-desc{font-size:14px;color:var(--muted);line-height:1.6}
+.tasting-img{position:sticky;top:100px}
+.tasting-img img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:brightness(.8) saturate(.85)}
+.tasting-price-box{margin-top:34px;display:flex;align-items:flex-end;gap:28px}
+.tp-amount{font-family:'Playfair Display',serif;font-size:56px;color:var(--cream);line-height:1}
+.tp-meta{display:flex;flex-direction:column;gap:3px}
+.tp-meta span{font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.tp-meta em{font-family:'Crimson Pro',serif;font-size:14px;color:var(--muted);font-style:italic}
+
+/* ═══ REGIONS ═══ */
+.regions-bg{background:linear-gradient(160deg,var(--ink2) 0%,var(--ink3) 100%);position:relative;overflow:hidden}
+.regions-map-deco{position:absolute;right:-80px;top:50%;transform:translateY(-50%);opacity:.035;font-size:400px;pointer-events:none;line-height:1}
+.regions-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:60px;background:var(--border)}
+.region-card{background:var(--ink2);padding:44px 32px;position:relative;overflow:hidden;cursor:pointer;transition:background .4s}
+.region-card:hover{background:rgba(200,151,58,.07)}
+.region-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.region-card:hover::before{transform:scaleX(1)}
+.rc-icon{font-size:32px;margin-bottom:18px}
+.rc-title{font-family:'Playfair Display',serif;font-size:22px;color:var(--cream);margin-bottom:12px}
+.rc-body{font-size:14px;color:var(--muted);line-height:1.7}
+.rc-num{position:absolute;bottom:16px;right:20px;font-family:'Cinzel',serif;font-size:60px;font-weight:700;color:rgba(200,151,58,.06);line-height:1}
+
+/* ═══ GALLERY ═══ */
+.gallery-bg{background:var(--ink)}
+.gallery-masonry{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto;gap:3px}
+.g-item{overflow:hidden;cursor:pointer;position:relative}
+.g-item:nth-child(1){grid-column:span 2;grid-row:span 2}
+.g-item:nth-child(4){grid-column:span 2}
+.g-item img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block;filter:brightness(.65) saturate(.8);transition:transform .8s,filter .5s}
+.g-item:hover img{transform:scale(1.06);filter:brightness(.45) saturate(1.1)}
+.g-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(13,11,8,0);transition:background .4s}
+.g-item:hover .g-overlay{background:rgba(13,11,8,.35)}
+.g-plus{font-size:22px;color:var(--gold);border:1px solid var(--gold);width:48px;height:48px;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s}
+.g-item:hover .g-plus{opacity:1;transform:scale(1)}
+
+/* ═══ PRIVATE DINING ═══ */
+.pdining-bg{background:var(--ink2);position:relative;overflow:hidden}
+.pdining-bg::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1550966871-3ed3cbe818b5?w=1400&q=50') center/cover;opacity:.04}
+.pdining-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.pdining-rooms{display:flex;flex-direction:column;gap:1px;margin-top:36px}
+.room-row{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:padding-left .3s}
+.room-row:hover{padding-left:12px}
+.room-name{font-family:'Playfair Display',serif;font-size:20px;color:var(--cream)}
+.room-capacity{font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;color:var(--gold);text-align:right}
+.room-capacity span{display:block;font-family:'Playfair Display',serif;font-size:24px;color:var(--cream);letter-spacing:0}
+.pdining-img-stack{position:relative}
+.pdining-img-main{width:100%;aspect-ratio:4/5;object-fit:cover;filter:brightness(.8)}
+.pdining-img-corner{position:absolute;bottom:-20px;left:-20px;width:42%;aspect-ratio:1;object-fit:cover;border:4px solid var(--ink2);filter:brightness(.75)}
+
+/* ═══ EVENTS ═══ */
+.events-bg{background:var(--ink)}
+.events-list{display:flex;flex-direction:column}
+.ev-item{display:grid;grid-template-columns:100px 1fr auto;gap:48px;align-items:center;padding:42px 0;border-bottom:1px solid var(--border);transition:padding-left .35s;cursor:pointer}
+.ev-item:hover{padding-left:18px}
+.ev-date{text-align:center;padding:14px;border:1px solid var(--border);flex-shrink:0}
+.ev-day{font-family:'Cinzel',serif;font-size:32px;font-weight:700;color:var(--gold);line-height:1}
+.ev-mon{font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase}
+.ev-tag{font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+.ev-title{font-family:'Playfair Display',serif;font-size:26px;color:var(--cream);margin-bottom:6px}
+.ev-desc{font-size:15px;color:var(--muted);line-height:1.6}
+.ev-arrow{font-size:22px;color:var(--gold);opacity:0;transform:translateX(-12px);transition:all .3s;flex-shrink:0}
+.ev-item:hover .ev-arrow{opacity:1;transform:translateX(0)}
+
+/* ═══ TESTIMONIALS ═══ */
+.testi-bg{background:var(--ink2);text-align:center;position:relative;overflow:hidden}
+.testi-deco-l,.testi-deco-r{position:absolute;top:50%;transform:translateY(-50%);font-size:200px;opacity:.03;pointer-events:none;line-height:1;font-family:'Noto Serif Devanagari',serif}
+.testi-deco-l{left:-30px}
+.testi-deco-r{right:-30px}
+.testi-carousel{max-width:820px;margin:0 auto;margin-top:56px}
+.t-slide{display:none;animation:tFade .5s ease}
+.t-slide.on{display:block}
+@keyframes tFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.t-stars{color:var(--gold);font-size:17px;letter-spacing:5px;margin-bottom:26px}
+.t-quote{font-family:'Playfair Display',serif;font-size:clamp(20px,3vw,28px);font-style:italic;font-weight:400;color:var(--cream);line-height:1.65;margin-bottom:28px}
+.t-author{font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.t-source{font-size:13px;color:var(--muted);margin-top:5px;font-style:italic}
+.t-dots{display:flex;gap:9px;justify-content:center;margin-top:38px}
+.t-dot{width:6px;height:6px;border-radius:50%;background:var(--muted);cursor:pointer;transition:all .3s;border:none}
+.t-dot.on{background:var(--gold);transform:scale(1.4)}
+
+/* ═══ AWARDS BAR ═══ */
+.awards{background:var(--gold);padding:52px 0}
+.awards-row{display:flex;align-items:center;justify-content:center;gap:0;max-width:1100px;margin:0 auto;padding:0 60px}
+.award-item{flex:1;text-align:center;padding:0 24px}
+.aw-icon{font-size:28px;margin-bottom:10px}
+.aw-title{font-family:'Cinzel',serif;font-size:11px;font-weight:700;color:var(--ink);letter-spacing:1.5px;text-transform:uppercase;line-height:1.3}
+.aw-sub{font-size:12px;color:var(--ink3);margin-top:3px;font-style:italic}
+.aw-div{width:1px;height:56px;background:rgba(13,11,8,.18)}
+
+/* ═══ RESERVATION ═══ */
+.res-bg{background:var(--ink3);position:relative;overflow:hidden}
+.res-bg::after{content:'\2551';position:absolute;right:60px;bottom:-40px;font-family:'Noto Serif Devanagari',serif;font-size:280px;color:rgba(200,151,58,.04);pointer-events:none;line-height:1}
+.res-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start}
+.res-info p{margin-bottom:20px}
+.res-contact-item{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.rci-icon{color:var(--gold);font-size:15px;margin-top:2px;flex-shrink:0}
+.rci-text{font-size:15px;color:var(--muted);line-height:1.65}
+.res-hours{margin-top:34px}
+.rh-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}
+.rh-day{font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.rh-time{font-size:14px;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fg-full{grid-column:span 2}
+.fg label{display:block;font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:9px}
+.fg input,.fg select,.fg textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--cream);padding:15px 16px;font-family:'Crimson Pro',serif;font-size:15px;font-weight:300;outline:none;-webkit-appearance:none;transition:border-color .3s,background .3s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold);background:rgba(200,151,58,.06)}
+.fg select option{background:var(--ink3)}
+.fg textarea{resize:vertical;min-height:90px}
+.form-submit-row{grid-column:span 2;text-align:center;margin-top:10px}
+.btn-submit{font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;padding:16px 48px;background:var(--gold);color:var(--ink);border:1px solid var(--gold);cursor:pointer;width:100%;transition:background .3s}
+.btn-submit:hover{background:var(--gold2)}
+
+/* ═══ FOOTER ═══ */
+footer{background:var(--ink)}
+.footer-top{border-top:1px solid var(--border)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;padding:80px 0 60px;max-width:1280px;margin:0 auto;padding-left:60px;padding-right:60px}
+.f-brand-name{font-family:'Cinzel',serif;font-size:26px;font-weight:700;color:var(--gold);letter-spacing:5px;margin-bottom:6px}
+.f-brand-tagline{font-family:'Crimson Pro',serif;font-style:italic;font-size:14px;color:var(--muted);margin-bottom:18px}
+.f-devanagari{font-family:'Noto Serif Devanagari',serif;font-size:16px;color:rgba(200,151,58,.5);margin-bottom:22px;letter-spacing:2px}
+.f-socials{display:flex;gap:10px}
+.f-social{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;font-size:14px;transition:all .3s}
+.f-social:hover{border-color:var(--gold);color:var(--gold);background:rgba(200,151,58,.08)}
+.f-col-title{font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:22px}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:11px}
+.f-links a{font-size:14px;color:var(--muted);text-decoration:none;transition:color .3s;letter-spacing:.3px}
+.f-links a:hover{color:var(--gold2)}
+.f-bottom{border-top:1px solid var(--border);padding:22px 60px;max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.f-copy{font-size:12px;color:var(--muted);letter-spacing:.4px}
+.f-badge{font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:rgba(200,151,58,.35)}
+
+/* ═══ LIGHTBOX ═══ */
+#lb{position:fixed;inset:0;z-index:5000;background:rgba(13,11,8,.96);display:none;align-items:center;justify-content:center}
+#lb.open{display:flex}
+#lb img{max-width:90vw;max-height:85vh;object-fit:contain}
+#lb-close{position:absolute;top:24px;right:36px;color:var(--gold);font-size:28px;cursor:pointer;background:none;border:none;font-family:'Cinzel',serif}
+
+/* ═══ TOAST ═══ */
+#toast{position:fixed;bottom:36px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;padding:15px 36px;z-index:6000;opacity:0;transition:opacity .4s;pointer-events:none}
+#toast.show{opacity:1}
+
+/* ═══ REVEAL ═══ */
+.rev{opacity:0;transform:translateY(36px);transition:opacity .85s ease,transform .85s ease}
+.rev.vis{opacity:1;transform:translateY(0)}
+.rev.d1{transition-delay:.1s}.rev.d2{transition-delay:.22s}.rev.d3{transition-delay:.36s}.rev.d4{transition-delay:.5s}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:960px){
+  nav{padding:0 24px;height:64px}
+  .nav-logo-img{height:44px}
+  .nav-links,.nav-btn-outline{display:none}
+  .container{padding:0 28px}
+  .about-grid,.pdining-grid,.res-grid,.tasting-wrap,.vasudev-inner{grid-template-columns:1fr}
+  .about-badge,.about-img-mini{display:none}
+  .dishes-grid{grid-template-columns:1fr}
+  .dish-card.wide{grid-column:span 1;aspect-ratio:3/4}
+  .regions-grid{grid-template-columns:1fr 1fr}
+  .gallery-masonry{grid-template-columns:1fr 1fr}
+  .g-item:nth-child(1){grid-column:span 2}
+  .g-item:nth-child(4){grid-column:span 1}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:40px;padding:60px 28px 40px}
+  .f-bottom{padding:18px 28px;flex-direction:column;gap:8px}
+  .ev-item{grid-template-columns:80px 1fr;gap:24px}
+  .ev-arrow{display:none}
+  .awards-row{flex-wrap:wrap;gap:24px}
+  .aw-div{display:none}
+  .form-grid{grid-template-columns:1fr}
+  .fg-full,.form-submit-row{grid-column:span 1}
+  .menu-tabs-row{flex-wrap:wrap}
+  .m-tab{font-size:9px;padding:12px 16px;letter-spacing:1.5px}
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div id="toast">Reservation Request Sent — We'll Be In Touch Shortly</div>
+
+<!-- LIGHTBOX -->
+<div id="lb">
+  <button id="lb-close">&#x2715;</button>
+  <img id="lb-img" src="" alt=""/>
+</div>
+
+<!-- LOADER -->
+<div id="loader">
+  <span class="loader-om">&#x1FAB7;</span>
+  <p class="loader-text">Kanishka &middot; Mayfair</p>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- NAV -->
+<nav id="mainnav">
+  <a href="#" class="nav-logo-wrap">
+    <img class="nav-logo-img" src="data:image/jpeg;base64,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" alt="Kanishka by Atul Kochhar"/>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menus</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#private">Private Dining</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="#" class="nav-btn-outline">Order Online</a>
+    <a href="#reservation" class="nav-btn-fill">Book a Table</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-slides" id="heroSlides">
+    <div class="hero-slide active">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=80" alt="Kanishka dining"/>
+    </div>
+    <div class="hero-slide">
+      <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=1800&q=80" alt="Indian cuisine"/>
+    </div>
+    <div class="hero-slide">
+      <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=1800&q=80" alt="Fine dining"/>
+    </div>
+  </div>
+  <svg class="hero-deco" viewBox="0 0 300 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="150" cy="200" rx="100" ry="160" stroke="white" stroke-width="0.8"/>
+    <ellipse cx="150" cy="200" rx="70" ry="120" stroke="white" stroke-width="0.6"/>
+    <ellipse cx="150" cy="200" rx="40" ry="80" stroke="white" stroke-width="0.5"/>
+    <circle cx="150" cy="120" r="18" stroke="white" stroke-width="0.5"/>
+    <circle cx="150" cy="120" r="9" stroke="white" stroke-width="0.5"/>
+    <path d="M80 200 Q150 100 220 200 Q150 320 80 200Z" stroke="white" stroke-width="0.5" fill="none"/>
+    <circle cx="150" cy="200" r="5" fill="white" opacity="0.4"/>
+    <line x1="150" y1="40" x2="150" y2="360" stroke="white" stroke-width="0.3"/>
+    <line x1="50" y1="200" x2="250" y2="200" stroke="white" stroke-width="0.3"/>
+  </svg>
+  <div class="hero-inkwash"></div>
+  <div class="hero-bottom-fade"></div>
+  <div class="hero-top-fade"></div>
+  <div class="hero-content">
+    <p class="hero-devanagari">&#x935;&#x938;&#x941;&#x927;&#x948;&#x935; &#x915;&#x941;&#x91F;&#x941;&#x92E;&#x94D;&#x92C;&#x915;&#x92E;&#x94D;</p>
+    <p class="hero-eyebrow">Mayfair, London &middot; Est. 2019</p>
+    <div class="hero-ornament">
+      <div class="hero-ornament-line"></div>
+      <div class="hero-ornament-diamond"></div>
+      <div class="hero-ornament-line r"></div>
+    </div>
+    <h1 class="hero-title">
+      KANISHKA
+      <span>The Pinnacle of Pan-Indian Cuisine</span>
+    </h1>
+    <p class="hero-byline">By Michelin-Starred Chef Atul Kochhar &middot; Maddox Street, Mayfair</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-gold">Explore Menus</a>
+      <a href="#reservation" class="btn-ghost">Reserve a Table</a>
+    </div>
+  </div>
+  <div class="hero-dots" id="heroDots">
+    <button class="hero-dot active" onclick="goSlide(0)"></button>
+    <button class="hero-dot" onclick="goSlide(1)"></button>
+    <button class="hero-dot" onclick="goSlide(2)"></button>
+  </div>
+  <div class="hero-scroll-cue">
+    <span>Scroll</span>
+    <div class="scroll-rod"></div>
+  </div>
+</section>
+
+<!-- VASUDEV BANNER -->
+<div class="vasudev-banner">
+  <div class="vasudev-inner">
+    <div class="vasudev-hindi">
+      <p>&#x935;&#x938;&#x941;&#x927;&#x948;&#x935; &#x915;&#x941;&#x91F;&#x941;&#x92E;&#x94D;&#x92C;&#x915;&#x92E;&#x94D;</p>
+      <small>&mdash; &#x92E;&#x939;&#x93E; &#x909;&#x92A;&#x928;&#x93F;&#x937;&#x926; (Maha Upanishad)</small>
+    </div>
+    <div class="vasudev-english">
+      <p>"The World is One Family"</p>
+      <small>Our guiding philosophy &mdash; every guest, a cherished member of our table</small>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Pan-Indian Cuisine</span><span class="gem">&#x2736;</span>
+    <span>Michelin Starred Chef</span><span class="gem">&#x2736;</span>
+    <span>Maddox Street &middot; Mayfair</span><span class="gem">&#x2736;</span>
+    <span>Tasting Menu</span><span class="gem">&#x2736;</span>
+    <span>Private Dining</span><span class="gem">&#x2736;</span>
+    <span>Wine &amp; Whisky Pairings</span><span class="gem">&#x2736;</span>
+    <span>Weekend Brunch</span><span class="gem">&#x2736;</span>
+    <span>Pan-Indian Cuisine</span><span class="gem">&#x2736;</span>
+    <span>Michelin Starred Chef</span><span class="gem">&#x2736;</span>
+    <span>Maddox Street &middot; Mayfair</span><span class="gem">&#x2736;</span>
+    <span>Tasting Menu</span><span class="gem">&#x2736;</span>
+    <span>Private Dining</span><span class="gem">&#x2736;</span>
+    <span>Wine &amp; Whisky Pairings</span><span class="gem">&#x2736;</span>
+    <span>Weekend Brunch</span><span class="gem">&#x2736;</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-bg section-pad" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-stack rev">
+        <img class="about-img-main" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80" alt="Kanishka interior"/>
+        <img class="about-img-mini" src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80" alt="Indian spices"/>
+        <div class="about-frame"></div>
+        <div class="about-badge"><strong>2&times;</strong><small>Michelin<br/>Star</small></div>
+      </div>
+      <div class="rev d2">
+        <p class="eye">Our Philosophy</p>
+        <h2 class="h2">Celebrating the <em>Pinnacle</em><br/>of Pan-Indian Cuisine</h2>
+        <div class="ornament-row"><div class="ol"></div><div class="od"></div><div class="ol"></div></div>
+        <blockquote class="chef-quote">"My aim is to achieve the highest possible quality, not just with the food but in every aspect of the dining experience."</blockquote>
+        <p class="chef-attr">&mdash; Atul Kochhar, Executive Chef &amp; Founder</p>
+        <p class="body-p" style="margin-bottom:18px">Kanishka celebrates the food culture, cooking styles and signature dishes discovered across India's vast continent &mdash; a cornucopia of taste, flavour and texture. Helmed by twice Michelin-starred chef Atul Kochhar alongside Executive Chef Ashok Kumar, we showcase each regional variety of India's distinct cuisines with an inimitable contemporary touch.</p>
+        <p class="body-p">Located in the heart of Mayfair's Maddox Street, minutes from Bond Street and Regent Street &mdash; our restaurant is a destination for those who believe the finest dining transcends borders.</p>
+        <div style="display:flex;gap:16px;margin-top:34px">
+          <a href="#menu" class="btn-gold">View Menus</a>
+          <a href="#reservation" class="btn-ghost">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-bg section-pad" id="menu">
+  <div class="container">
+    <div class="rev" style="text-align:center;margin-bottom:52px">
+      <p class="eye">The Kanishka Kitchen</p>
+      <h2 class="h2">Menus &amp; <em>Culinary Journeys</em></h2>
+      <div class="ornament-row" style="justify-content:center"><div class="ol"></div><div class="od"></div><div class="ol"></div></div>
+      <p class="body-p" style="max-width:560px;margin:0 auto">Classic dishes from every corner of India, each presented with an unexpected contemporary twist &mdash; using only the finest seasonal British produce.</p>
+    </div>
+    <div class="menu-tabs-row">
+      <button class="m-tab on" data-tab="starters">Starters &amp; Kebabs</button>
+      <button class="m-tab" data-tab="mains">Main Courses</button>
+      <button class="m-tab" data-tab="biryani">Biryani &amp; Sides</button>
+      <button class="m-tab" data-tab="tasting">Tasting Menu</button>
+    </div>
+    <!-- STARTERS -->
+    <div class="m-panel on" id="tab-starters">
+      <div class="dishes-grid">
+        <div class="dish-card wide" onclick="openLB('https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=1200&q=80')">
+          <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=900&q=80" alt="Chicken Tikka Pie"/>
+          <div class="dish-overlay">
+            <p class="dish-region">Signature &middot; Atul's Classic</p>
+            <h3 class="dish-name">Chicken Tikka Pie</h3>
+            <p class="dish-desc">Atul's legendary Anglo-Indian signature, served with berry chutney. A Kanishka icon since day one.</p>
+            <p class="dish-price">&pound;21</p>
+          </div>
+        </div>
+        <div class="dish-card" onclick="openLB('https://images.unsplash.com/photo-1544025162-d76694265947?w=900&q=80')">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="Jalpari Nilgiri"/>
+          <div class="dish-overlay">
+            <p class="dish-region">Coastal &middot; South India</p>
+            <h3 class="dish-name">Jalpari Nilgiri</h3>
+            <p class="dish-desc">Hand-dived Orkney scallops, Nilgiri herbs, curry leaf and seaweed furikake, caviar.</p>
+            <p class="dish-price">&pound;23</p>
+          </div>
+        </div>
+        <div class="dish-card" onclick="openLB('https://images.unsplash.com/photo-1631452180539-96aca7d48617?w=900&q=80')">
+          <img src="https://images.unsplash.com/photo-1631452180539-96aca7d48617?w=600&q=80" alt="Partridge Kachori"/>
+          <div class="dish-overlay">
+            <p class="dish-region">Regional &middot; Game</p>
+            <h3 class="dish-name">Partridge Kachori</h3>
+            <p class="dish-desc">Confit partridge filled pastry, Kerala onion jam, spiced game jus.</p>
+            <p class="dish-price">&pound;23</p>
+          </div>
+        </div>
+        <div class="dish-card" onclick="openLB('https://images.unsplash.com/photo-1574894709920-11b28e7367e3?w=900&q=80')">
+          <img src="https://images.unsplash.com/photo-1574894709920-11b28e7367e3?w=600&q=80" alt="Tandoori Monkfish"/>
+          <div class="dish-overlay">
+            <p class="dish-region">Tandoor &middot; West Coast</p>
+            <h3 class="dish-name">Tandoori Monkfish</h3>
+            <p class="dish-desc">Chettinad spiced monkfish, coconut and kale.</p>
+            <p class="dish-price">&pound;22</p>
+          </div>
+        </div>
+        <div class="dish-card" onclick="openLB('https://images.unsplash.com/photo-1546549032-9571cd6b27df?w=900&q=80')">
+          <img src="https://images.unsplash.com/photo-1546549032-9571cd6b27df?w=600&q=80" alt="Malai Broccoli"/>
+          <div class="dish-overlay">
+            <p class="dish-region">Vegetarian</p>
+            <h3 class="dish-name">Malai Broccoli</h3>
+            <p class="dish-desc">Grilled broccoli, nutmeg garam masala, cardamom cheese fondue.</p>
+            <p class="dish-price">&pound;20</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- MAINS -->
+    <div class="m-panel" id="tab-mains">
+      <div class="dishes-grid">
+        <div class="dish-card wide" onclick="openLB('https://images.unsplash.com/photo-1631452180519-c014b7c00688?w=1200&q=80')">
+          <img src="https://images.unsplash.com/photo-1631452180519-c014b7c00688?w=900&q=80" alt="Butter Chicken"/>
+          <div class="dish-overlay">
+            <p class="dish-region">Signature &middot; Old Delhi</p>
+            <h3 class="dish-name">Purani Dilli Ka Butter Chicken</h3>
+            <p class="dish-desc">A classic of old Delhi &mdash; chicken tikka in rich tomato sauce. Our most-loved dish, perfected over years.</p>
+            <p class="dish-price">&pound;30</p>
+          </div>
+        </div>
+        <div class="dish-card" onclick="openLB('https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=900&q=80')">
+          <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80" alt="Laal Maans"/>
+          <div class="dish-overlay">
+            <p class="dish-region">Rajasthani</p>
+            <h3 class="dish-name">Laal Maans</h3>
+            <p class="dish-desc">Lake District lamb rump, braised curry, turnip and Rajasthani spice blend.</p>
+            <p class="dish-price">&pound;36</p>
+          </div>
+        </div>
+        <div class="dish-card" onclick="openLB('https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=900&q=80')">
+          <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80" alt="Samudri Khazana"/>
+          <div class="dish-overlay">
+            <p class="dish-region">Coastal &middot; Luxury</p>
+            <h3 class="dish-name">Samudri Khazana</h3>
+            <p class="dish-desc">Scottish lobster, red mullet, scallop, cockles, Dutch chilli, sea moss, coastal bisque.</p>
+            <p class="dish-price">&pound;49</p>
+          </div>
+        </div>
+        <div class="dish-card" onclick="openLB('https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=900&q=80')">
+          <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&q=80" alt="Bharwan Paneer"/>
+          <div class="dish-overlay">
+            <p class="dish-region">Vegetarian</p>
+            <h3 class="dish-name">Bharwan Paneer &amp; Palak Makhani</h3>
+            <p class="dish-desc">Stuffed paneer tikka, baby spinach in rich tomato gravy.</p>
+            <p class="dish-price">&pound;27</p>
+          </div>
+        </div>
+        <div class="dish-card" onclick="openLB('https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=900&q=80')">
+          <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=600&q=80" alt="Hiran Ki Boti"/>
+          <div class="dish-overlay">
+            <p class="dish-region">Game &middot; Forest</p>
+            <h3 class="dish-name">Hiran Ki Boti</h3>
+            <p class="dish-desc">Fallow venison fillet, wild mushroom pulao, braised red cabbage, juniper jus.</p>
+            <p class="dish-price">&pound;39</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- BIRYANI -->
+    <div class="m-panel" id="tab-biryani">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center">
+        <div>
+          <p class="eye" style="margin-bottom:24px">Biryani &amp; Accompaniments</p>
+          <div style="display:flex;flex-direction:column;gap:0">
+            <div style="padding:22px 0;border-bottom:1px solid var(--border)">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+                <span style="font-family:'Playfair Display',serif;font-size:22px;color:var(--cream)">Hindustani Biryani &mdash; Vegetable</span>
+                <span style="font-family:'Playfair Display',serif;font-size:20px;color:var(--gold2)">&pound;27</span>
+              </div>
+              <p class="body-p" style="font-size:14px">Slow-dum cooked with seasonal vegetables, saffron, fried onions and house-made biryani spice blend.</p>
+            </div>
+            <div style="padding:22px 0;border-bottom:1px solid var(--border)">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+                <span style="font-family:'Playfair Display',serif;font-size:22px;color:var(--cream)">Hindustani Biryani &mdash; Chicken</span>
+                <span style="font-family:'Playfair Display',serif;font-size:20px;color:var(--gold2)">&pound;31</span>
+              </div>
+              <p class="body-p" style="font-size:14px">Free-range chicken, fragrant basmati, whole spices, kewra water, sealed and slow-cooked.</p>
+            </div>
+            <div style="padding:22px 0;border-bottom:1px solid var(--border)">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+                <span style="font-family:'Playfair Display',serif;font-size:22px;color:var(--cream)">Hindustani Biryani &mdash; Lamb</span>
+                <span style="font-family:'Playfair Display',serif;font-size:20px;color:var(--gold2)">&pound;33</span>
+              </div>
+              <p class="body-p" style="font-size:14px">Lake District lamb, aged spice blend, dum-sealed in hand-made dough, rose water.</p>
+            </div>
+            <div style="padding:22px 0;border-bottom:1px solid var(--border)">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+                <span style="font-family:'Playfair Display',serif;font-size:22px;color:var(--cream)">Kanishka Signature Black Dal</span>
+                <span style="font-family:'Playfair Display',serif;font-size:20px;color:var(--gold2)">&pound;11</span>
+              </div>
+              <p class="body-p" style="font-size:14px">Black lentils slow-cooked for 24 hours with cream, butter and hand-ground spices.</p>
+            </div>
+            <div style="padding:22px 0;border-bottom:1px solid var(--border)">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+                <span style="font-family:'Playfair Display',serif;font-size:22px;color:var(--cream)">Cheese &amp; Chilli Naan</span>
+                <span style="font-family:'Playfair Display',serif;font-size:20px;color:var(--gold2)">&pound;6</span>
+              </div>
+              <p class="body-p" style="font-size:14px">Hand-stretched in our clay tandoor, filled with mature cheddar and green chillies.</p>
+            </div>
+            <div style="padding:22px 0">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+                <span style="font-family:'Playfair Display',serif;font-size:22px;color:var(--cream)">Urulai Roast</span>
+                <span style="font-family:'Playfair Display',serif;font-size:20px;color:var(--gold2)">&pound;11</span>
+              </div>
+              <p class="body-p" style="font-size:14px">Parisian potatoes, moringa and curry leaves podi.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=700&q=80" alt="Biryani" style="width:100%;aspect-ratio:4/5;object-fit:cover;filter:brightness(.8) saturate(.85)"/>
+        </div>
+      </div>
+    </div>
+    <!-- TASTING -->
+    <div class="m-panel" id="tab-tasting">
+      <div class="tasting-wrap">
+        <div>
+          <p class="eye" style="margin-bottom:4px">Seven Courses</p>
+          <h3 style="font-family:'Playfair Display',serif;font-size:34px;color:var(--cream);font-style:italic;margin-bottom:30px">The Kanishka Journey</h3>
+          <div class="tasting-course"><span class="tc-num">Amuse</span><div><p class="tc-name">Devon Crab Bonda</p><p class="tc-desc">Crab croquette, thecha, pickled kohlrabi &mdash; a taste of the coasts of India meeting Cornwall.</p></div></div>
+          <div class="tasting-course"><span class="tc-num">I</span><div><p class="tc-name">Jalpari Nilgiri</p><p class="tc-desc">Hand-dived Orkney scallops, Nilgiri herbs, seaweed furikake, Oscietra caviar.</p></div></div>
+          <div class="tasting-course"><span class="tc-num">II</span><div><p class="tc-name">Chicken Tikka Pie</p><p class="tc-desc">Atul's legendary signature &mdash; Anglo-Indian fusion icon with berry chutney.</p></div></div>
+          <div class="tasting-course"><span class="tc-num">III &mdash; Fish</span><div><p class="tc-name">Malai Mach</p><p class="tc-desc">Cornish halibut, sea vegetables, poshto aloo, malai curry reduction.</p></div></div>
+          <div class="tasting-course"><span class="tc-num">IV &mdash; Meat</span><div><p class="tc-name">Laal Maans</p><p class="tc-desc">Lake District lamb rump, braised lamb curry, Rajasthani spice blend, turnip.</p></div></div>
+          <div class="tasting-course"><span class="tc-num">V &mdash; Pre-Dessert</span><div><p class="tc-name">Aam Panna Granita</p><p class="tc-desc">Green mango, black salt, chaat masala &mdash; a palate-cleansing street-food homage.</p></div></div>
+          <div class="tasting-course"><span class="tc-num">VI &mdash; Dessert</span><div><p class="tc-name">Dark Chocolate Tart</p><p class="tc-desc">Cardamom ganache, saffron ice cream, paan mousse, edible gold leaf.</p></div></div>
+          <div class="tasting-price-box">
+            <div class="tp-amount">&pound;95</div>
+            <div class="tp-meta">
+              <span>Per Person</span>
+              <em>+ &pound;65 prestige wine flight</em>
+              <em>+ &pound;55 whisky pairing</em>
+            </div>
+          </div>
+          <div style="margin-top:28px"><a href="#reservation" class="btn-gold">Reserve Tasting Experience</a></div>
+        </div>
+        <div class="tasting-img">
+          <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=700&q=80" alt="Tasting menu"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGIONS -->
+<section class="regions-bg section-pad">
+  <div class="container">
+    <div class="rev" style="text-align:center;margin-bottom:0">
+      <p class="eye">Pan-Indian Philosophy</p>
+      <h2 class="h2">India's <em>Regional Tapestry</em></h2>
+      <div class="ornament-row" style="justify-content:center"><div class="ol"></div><div class="od"></div><div class="ol"></div></div>
+      <p class="body-p" style="max-width:560px;margin:0 auto">We explore India not as a single cuisine but as a continent of distinct culinary identities &mdash; each region with its own spices, techniques and centuries of tradition.</p>
+    </div>
+    <div class="regions-grid">
+      <div class="region-card rev"><div class="rc-icon">&#x1F30A;</div><h3 class="rc-title">Coastal India</h3><p class="rc-body">Malabar fish curries, coconut-laced stews, fresh seafood kissed by coastal spice blends from Kerala and Goa.</p><div class="rc-num">01</div></div>
+      <div class="region-card rev d1"><div class="rc-icon">&#x1F3DC;</div><h3 class="rc-title">Royal Rajasthan</h3><p class="rc-body">Slow-braised game, fiery Laal Maans, rich ghee-laden daals from the kitchens of Maharajas.</p><div class="rc-num">02</div></div>
+      <div class="region-card rev d2"><div class="rc-icon">&#x2744;&#xFE0F;</div><h3 class="rc-title">Kashmir &amp; Punjab</h3><p class="rc-body">Saffron-infused Rogan Josh, Wazwan traditions, tandoor breads from the foothills of the Himalayas.</p><div class="rc-num">03</div></div>
+      <div class="region-card rev d3"><div class="rc-icon">&#x1F33F;</div><h3 class="rc-title">The North-East</h3><p class="rc-body">A rarely explored frontier &mdash; bamboo-smoked meats, fermented ingredients and subtly spiced preparations Atul knows intimately.</p><div class="rc-num">04</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-bg section-pad" id="gallery">
+  <div class="container" style="margin-bottom:40px">
+    <div class="rev" style="text-align:center">
+      <p class="eye">Visual Story</p>
+      <h2 class="h2">The <em>Kanishka</em> Atmosphere</h2>
+    </div>
+  </div>
+  <div class="gallery-masonry">
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80" alt="Restaurant"/>
+      <div class="g-overlay"><div class="g-plus">+</div></div>
+    </div>
+    <div class="g-item" onclick="openLB('https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=1200&q=80')">
+      <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80" alt="Spices"/>
+      <div class="g-overlay"><div class="g-plus">+</div></div>
+    </div>
+    <div class="g-item" onclick="openLB('https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=1200&q=80')">
+      <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80" alt="Food"/>
+      <div class="g-overlay"><div class="g-plus">+</div></div>
+    </div>
+    <div class="g-item" onclick="openLB('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=80')">
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" alt="Dining"/>
+      <div class="g-overlay"><div class="g-plus">+</div></div>
+    </div>
+    <div class="g-item" onclick="openLB('https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=1200&q=80')">
+      <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600&q=80" alt="Kebabs"/>
+      <div class="g-overlay"><div class="g-plus">+</div></div>
+    </div>
+    <div class="g-item" onclick="openLB('https://images.unsplash.com/photo-1551024601-bec78aea704b?w=1200&q=80')">
+      <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=80" alt="Desserts"/>
+      <div class="g-overlay"><div class="g-plus">+</div></div>
+    </div>
+    <div class="g-item" onclick="openLB('https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=1200&q=80')">
+      <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=600&q=80" alt="Fine dining"/>
+      <div class="g-overlay"><div class="g-plus">+</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVATE DINING -->
+<section class="pdining-bg section-pad" id="private">
+  <div class="container" style="position:relative;z-index:1">
+    <div class="pdining-grid">
+      <div class="rev">
+        <p class="eye">Exclusive Experiences</p>
+        <h2 class="h2">Private Dining &amp;<br/><em>Event Spaces</em></h2>
+        <div class="ornament-row"><div class="ol"></div><div class="od"></div><div class="ol"></div></div>
+        <p class="body-p" style="margin-bottom:10px">From intimate celebrations to grand corporate gatherings &mdash; Kanishka's beautifully appointed private rooms transform any occasion into an unforgettable event, accommodating 8 to 100 guests.</p>
+        <div class="pdining-rooms">
+          <div class="room-row">
+            <div><p class="room-name">The Mughal Room</p><p class="body-p" style="font-size:13px">Inspired by Mughal court architecture &mdash; gilded, intimate</p></div>
+            <div class="room-capacity"><span>14</span>guests</div>
+          </div>
+          <div class="room-row">
+            <div><p class="room-name">The Spice Garden</p><p class="body-p" style="font-size:13px">Botanically decorated with herbs and warm candlelight</p></div>
+            <div class="room-capacity"><span>30</span>guests</div>
+          </div>
+          <div class="room-row">
+            <div><p class="room-name">The Grand Durbar</p><p class="body-p" style="font-size:13px">Full-restaurant exclusive hire for galas and launches</p></div>
+            <div class="room-capacity"><span>100</span>guests</div>
+          </div>
+        </div>
+        <div style="margin-top:34px;display:flex;gap:14px">
+          <a href="#reservation" class="btn-gold">Enquire Now</a>
+          <a href="#reservation" class="btn-ghost">Event Enquiry</a>
+        </div>
+      </div>
+      <div class="pdining-img-stack rev d2">
+        <img class="pdining-img-main" src="https://images.unsplash.com/photo-1550966871-3ed3cbe818b5?w=800&q=80" alt="Private dining"/>
+        <img class="pdining-img-corner" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80" alt="Table setting"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="events-bg section-pad" id="events">
+  <div class="container">
+    <div class="rev" style="margin-bottom:50px">
+      <p class="eye">What's On</p>
+      <h2 class="h2">Upcoming <em>Events &amp; Dinners</em></h2>
+    </div>
+    <div class="events-list">
+      <div class="ev-item rev">
+        <div class="ev-date"><div class="ev-day">15</div><div class="ev-mon">Mar</div></div>
+        <div>
+          <p class="ev-tag">Special Dinner &middot; Sunday</p>
+          <h3 class="ev-title">Mother's Day at Kanishka</h3>
+          <p class="ev-desc">Treat your mother to a beautifully crafted three-course experience with champagne reception and live sitar. Bookings essential.</p>
+        </div>
+        <span class="ev-arrow">&#x2192;</span>
+      </div>
+      <div class="ev-item rev d1">
+        <div class="ev-date"><div class="ev-day">24</div><div class="ev-mon">Mar</div></div>
+        <div>
+          <p class="ev-tag">Four-Hands Dinner</p>
+          <h3 class="ev-title">Aji Akokomi at Kanishka</h3>
+          <p class="ev-desc">An extraordinary four-hands dining experience with guest chef Aji Akokomi &mdash; two visionary chefs, one remarkable menu.</p>
+        </div>
+        <span class="ev-arrow">&#x2192;</span>
+      </div>
+      <div class="ev-item rev d2">
+        <div class="ev-date"><div class="ev-day">24</div><div class="ev-mon">Apr</div></div>
+        <div>
+          <p class="ev-tag">Regional Series &middot; Kerala</p>
+          <h3 class="ev-title">Taste of Kerala at Kanishka</h3>
+          <p class="ev-desc">Experience the coastal flavours of Kerala &mdash; a six-course journey through backwaters, spice gardens and fishing villages by Chef Atul Kochhar.</p>
+        </div>
+        <span class="ev-arrow">&#x2192;</span>
+      </div>
+      <div class="ev-item rev d3">
+        <div class="ev-date"><div class="ev-day">Every<br/>Fri&ndash;Sat</div><div class="ev-mon" style="margin-top:4px">Weekly</div></div>
+        <div>
+          <p class="ev-tag">Weekend Ritual</p>
+          <h3 class="ev-title">Weekend Brunch at Kanishka</h3>
+          <p class="ev-desc">Every Friday and Saturday &mdash; a vibrant spread of pan-Indian street food, bottomless cocktails and bottomless chai. London's most celebrated Indian brunch.</p>
+        </div>
+        <span class="ev-arrow">&#x2192;</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-bg section-pad">
+  <div class="testi-deco-l">&#x0950;</div>
+  <div class="testi-deco-r">&#x0964;</div>
+  <div class="container">
+    <div class="rev" style="text-align:center">
+      <p class="eye">Guest Voices</p>
+      <h2 class="h2">What the World <em>Says</em></h2>
+    </div>
+    <div class="testi-carousel">
+      <div class="t-slide on">
+        <div class="t-stars">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div>
+        <p class="t-quote">"Kanishka is potentially the best Indian fine dining restaurant in London. Atul Kochhar's creative interpretations of regional India are breathtaking in their sophistication and beauty."</p>
+        <p class="t-author">&mdash; Fay Maschler</p>
+        <p class="t-source">Evening Standard &middot; Restaurant Review</p>
+      </div>
+      <div class="t-slide">
+        <div class="t-stars">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div>
+        <p class="t-quote">"A glamorous setting, exceptional service, and food that genuinely transports you &mdash; not to a generic 'Indian restaurant' but to specific, vivid corners of the subcontinent."</p>
+        <p class="t-author">&mdash; The Michelin Guide</p>
+        <p class="t-source">Michelin Guide Great Britain &amp; Ireland</p>
+      </div>
+      <div class="t-slide">
+        <div class="t-stars">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div>
+        <p class="t-quote">"The Chicken Tikka Pie alone justifies the journey to Mayfair. But then course after course arrives with such confidence and artistry that you realise you are somewhere truly special."</p>
+        <p class="t-author">&mdash; Tom Parker Bowles</p>
+        <p class="t-source">Mail on Sunday</p>
+      </div>
+      <div class="t-slide">
+        <div class="t-stars">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div>
+        <p class="t-quote">"We hosted our annual board dinner here and every single guest said it was the finest meal they'd had in London. The private room, the food, the whisky pairing &mdash; an absolute triumph."</p>
+        <p class="t-author">&mdash; A. Sharma, CEO</p>
+        <p class="t-source">Private Event &middot; Verified Guest</p>
+      </div>
+    </div>
+    <div class="t-dots">
+      <button class="t-dot on" onclick="setT(0)"></button>
+      <button class="t-dot" onclick="setT(1)"></button>
+      <button class="t-dot" onclick="setT(2)"></button>
+      <button class="t-dot" onclick="setT(3)"></button>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<div class="awards">
+  <div class="awards-row">
+    <div class="award-item"><div class="aw-icon">&#x2B50;</div><p class="aw-title">Michelin Recommended</p><p class="aw-sub">Guide 2024</p></div>
+    <div class="aw-div"></div>
+    <div class="award-item"><div class="aw-icon">&#x1F3C6;</div><p class="aw-title">Best Indian Restaurant</p><p class="aw-sub">London Food Awards 2024</p></div>
+    <div class="aw-div"></div>
+    <div class="award-item"><div class="aw-icon">&#x1F5DE;</div><p class="aw-title">Top 50 UK Restaurants</p><p class="aw-sub">National Restaurant Awards</p></div>
+    <div class="aw-div"></div>
+    <div class="award-item"><div class="aw-icon">&#x1F31F;</div><p class="aw-title">Two Michelin Stars</p><p class="aw-sub">Atul Kochhar</p></div>
+  </div>
+</div>
+
+<!-- RESERVATION -->
+<section class="res-bg section-pad" id="reservation">
+  <div class="container" style="position:relative;z-index:1">
+    <div class="rev" style="text-align:center;margin-bottom:60px">
+      <p class="eye">Your Table Awaits</p>
+      <h2 class="h2">Reserve at <em>Kanishka</em></h2>
+      <div class="ornament-row" style="justify-content:center"><div class="ol"></div><div class="od"></div><div class="ol"></div></div>
+      <p class="body-p" style="max-width:500px;margin:0 auto">For same-day reservations and large parties, please call us directly. We look forward to welcoming you.</p>
+    </div>
+    <div class="res-grid">
+      <div class="rev">
+        <p class="eye" style="margin-bottom:24px">Find Us</p>
+        <div class="res-contact-item"><span class="rci-icon">&#x1F4CD;</span><span class="rci-text">17 Maddox Street, Mayfair<br/>London, W1S 2QH</span></div>
+        <div class="res-contact-item"><span class="rci-icon">&#x1F4DE;</span><span class="rci-text">+44 (0) 20 3978 0978</span></div>
+        <div class="res-contact-item"><span class="rci-icon">&#x2709;&#xFE0F;</span><span class="rci-text">reservations@kanishkarestaurant.co.uk</span></div>
+        <div class="res-contact-item"><span class="rci-icon">&#x1F687;</span><span class="rci-text">Bond Street (5 min) &middot; Oxford Circus (7 min)<br/>Regent Street (3 min walk)</span></div>
+        <div class="res-hours" style="margin-top:36px">
+          <p class="eye" style="margin-bottom:18px">Opening Hours</p>
+          <div class="rh-row"><span class="rh-day">Lunch &middot; Tue&ndash;Sun</span><span class="rh-time">12:00 &ndash; 2:30 PM</span></div>
+          <div class="rh-row"><span class="rh-day">Dinner &middot; Mon&ndash;Sun</span><span class="rh-time">6:00 &ndash; 10:30 PM</span></div>
+          <div class="rh-row"><span class="rh-day">Weekend Brunch</span><span class="rh-time">Fri&ndash;Sat &middot; 11:00 AM</span></div>
+        </div>
+      </div>
+      <div class="rev d2">
+        <div class="form-grid">
+          <div class="fg"><label>First Name</label><input type="text" placeholder="First name"/></div>
+          <div class="fg"><label>Last Name</label><input type="text" placeholder="Last name"/></div>
+          <div class="fg"><label>Email Address</label><input type="email" placeholder="your@email.com"/></div>
+          <div class="fg"><label>Phone Number</label><input type="tel" placeholder="+44 (0)20 0000 0000"/></div>
+          <div class="fg"><label>Date</label><input type="date"/></div>
+          <div class="fg"><label>Preferred Time</label>
+            <select>
+              <option>12:00 PM &mdash; Lunch</option>
+              <option>12:30 PM &mdash; Lunch</option>
+              <option>1:00 PM &mdash; Lunch</option>
+              <option>6:00 PM &mdash; Dinner</option>
+              <option>6:30 PM &mdash; Dinner</option>
+              <option>7:00 PM &mdash; Dinner</option>
+              <option>7:30 PM &mdash; Dinner</option>
+              <option>8:00 PM &mdash; Dinner</option>
+              <option>8:30 PM &mdash; Dinner</option>
+              <option>9:00 PM &mdash; Dinner</option>
+            </select>
+          </div>
+          <div class="fg"><label>Guests</label>
+            <select>
+              <option>1 Guest</option>
+              <option selected>2 Guests</option>
+              <option>3 Guests</option>
+              <option>4 Guests</option>
+              <option>5 Guests</option>
+              <option>6 Guests</option>
+              <option>7&ndash;10 Guests</option>
+              <option>Private Dining (10+)</option>
+            </select>
+          </div>
+          <div class="fg"><label>Occasion</label>
+            <select>
+              <option>No special occasion</option>
+              <option>Birthday Celebration</option>
+              <option>Anniversary</option>
+              <option>Business Dinner</option>
+              <option>Proposal</option>
+              <option>Tasting Menu Experience</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="fg fg-full"><label>Special Requests</label><textarea placeholder="Dietary requirements, allergies, wine preferences, special arrangements..."></textarea></div>
+          <div class="form-submit-row"><button class="btn-submit" onclick="submitForm()">Confirm Reservation &mdash; Kanishka</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-top" id="contact">
+  <div class="footer-grid">
+    <div>
+      <div class="f-brand-name">KANISHKA</div>
+      <div style="font-family:'Crimson Pro',serif;font-size:12px;font-style:italic;color:var(--muted);letter-spacing:2px;margin-bottom:6px">by Atul Kochhar &middot; Mayfair, London</div>
+      <div class="f-devanagari">&#x935;&#x938;&#x941;&#x927;&#x948;&#x935; &#x915;&#x941;&#x91F;&#x941;&#x92E;&#x94D;&#x92C;&#x915;&#x92E;&#x94D;</div>
+      <p class="f-brand-tagline" style="margin-bottom:24px">The world is one family &mdash; and at Kanishka, every guest is cherished.</p>
+      <div class="f-socials">
+        <a href="#" class="f-social">&#x1D54F;</a>
+        <a href="#" class="f-social">&#x1D540;</a>
+        <a href="#" class="f-social">&#x1D53D;</a>
+      </div>
+    </div>
+    <div>
+      <p class="f-col-title">Navigate</p>
+      <ul class="f-links">
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#menu">Menus</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#private">Private Dining</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#">Order Online</a></li>
+        <li><a href="#">Gift Vouchers</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-col-title">Menus</p>
+      <ul class="f-links">
+        <li><a href="#menu">A La Carte</a></li>
+        <li><a href="#menu">Tasting Menu</a></li>
+        <li><a href="#menu">Weekend Brunch</a></li>
+        <li><a href="#menu">Set Lunch Menu</a></li>
+        <li><a href="#menu">Desserts</a></li>
+        <li><a href="#menu">Wine List</a></li>
+        <li><a href="#menu">Kids Menu</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-col-title">Contact</p>
+      <ul class="f-links" style="gap:14px">
+        <li><a href="#">17 Maddox Street, Mayfair<br/>London W1S 2QH</a></li>
+        <li><a href="tel:+442039780978">+44 (0)20 3978 0978</a></li>
+        <li><a href="#">reservations@kanishkarestaurant.co.uk</a></li>
+        <li><a href="#">Bond Street Tube &middot; 5 min</a></li>
+        <li style="padding-top:8px;color:var(--gold);font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase">Mon&ndash;Sun<br/>6:00 PM &ndash; 10:30 PM</li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bottom" style="max-width:1280px;margin:0 auto">
+    <p class="f-copy">&copy; 2025 Kanishka by Atul Kochhar. All rights reserved. | <a href="#" style="color:var(--muted);text-decoration:none">Privacy Policy</a> | <a href="#" style="color:var(--muted);text-decoration:none">Terms</a></p>
+    <p class="f-badge">KANISHKA &middot; MAYFAIR &middot; LONDON &middot; EST. 2019</p>
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script>
+// CHANGE 2: Fixed loader for mobile — use DOMContentLoaded + timeout fallback
+function hideLoader() {
+  var l = document.getElementById('loader');
+  if (l) { l.classList.add('hidden'); }
+}
+// Hide after 2.5s regardless (fixes mobile stuck loading)
+var loaderTimer = setTimeout(hideLoader, 2500);
+window.addEventListener('load', function() {
+  clearTimeout(loaderTimer);
+  setTimeout(hideLoader, 400);
+});
+// Emergency fallback: hide if still visible after 4s
+setTimeout(hideLoader, 4000);
+
+// CHANGE 3: No custom cursor code — using system cursor
+
+// NAV SCROLL
+var nav = document.getElementById('mainnav');
+window.addEventListener('scroll', function() {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// HERO SLIDESHOW
+var slide = 0;
+var slides = document.querySelectorAll('.hero-slide');
+var hdots = document.querySelectorAll('.hero-dot');
+function goSlide(n) {
+  slides[slide].classList.remove('active');
+  hdots[slide].classList.remove('active');
+  slide = n;
+  slides[slide].classList.add('active');
+  hdots[slide].classList.add('active');
+}
+setInterval(function() { goSlide((slide + 1) % slides.length); }, 5500);
+
+// MENU TABS
+document.querySelectorAll('.m-tab').forEach(function(t) {
+  t.addEventListener('click', function() {
+    document.querySelectorAll('.m-tab').forEach(function(x) { x.classList.remove('on'); });
+    document.querySelectorAll('.m-panel').forEach(function(x) { x.classList.remove('on'); });
+    t.classList.add('on');
+    document.getElementById('tab-' + t.dataset.tab).classList.add('on');
+  });
+});
+
+// TESTIMONIALS
+var ti = 0;
+var ts = document.querySelectorAll('.t-slide');
+var td = document.querySelectorAll('.t-dot');
+function setT(n) {
+  ts[ti].classList.remove('on');
+  td[ti].classList.remove('on');
+  ti = n;
+  ts[ti].classList.add('on');
+  td[ti].classList.add('on');
+}
+setInterval(function() { setT((ti + 1) % ts.length); }, 5000);
+
+// LIGHTBOX
+var lb = document.getElementById('lb');
+var lbImg = document.getElementById('lb-img');
+function openLB(src) { lbImg.src = src; lb.classList.add('open'); }
+document.getElementById('lb-close').onclick = function() { lb.classList.remove('open'); };
+lb.addEventListener('click', function(e) { if (e.target === lb) lb.classList.remove('open'); });
+document.querySelectorAll('.g-item').forEach(function(g) {
+  g.addEventListener('click', function() {
+    var img = g.querySelector('img');
+    openLB(img.src.replace('w=600','w=1200').replace('w=900','w=1400'));
+  });
+});
+
+// FORM SUBMIT
+function submitForm() {
+  var t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(function() { t.classList.remove('show'); }, 3800);
+}
+
+// SCROLL REVEAL
+var revEls = document.querySelectorAll('.rev');
+var ro = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.1 });
+revEls.forEach(function(el) { ro.observe(el); });
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    var id = a.getAttribute('href').slice(1);
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+</script>
+</body>
+</html>
